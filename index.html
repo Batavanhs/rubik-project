@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Rubik's Cube Assignment</title>
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+    
+    <script>
+      AFRAME.registerComponent('rubik-grid', {
+        init: function () {
+          const el = this.el;
+          
+          for (let x = -1; x <= 1; x++) {
+            for (let y = -1; y <= 1; y++) {
+              for (let z = -1; z <= 1; z++) {
+                
+               
+                let box = document.createElement('a-box');
+                
+          
+                box.setAttribute('position', {x: x * 1.05, y: y * 1.05, z: z * 1.05});
+                
+                box.setAttribute('color', 'white'); 
+                
+                box.setAttribute('material', {src: '', color: '#ffffff'});
+                
+                let border = document.createElement('a-box');
+                border.setAttribute('scale', '1.01 1.01 1.01'); 
+                border.setAttribute('material', 'wireframe: true; color: black');
+                box.appendChild(border);
+
+                el.appendChild(box);
+              }
+            }
+          }
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <a-scene stats>
+
+      <a-assets>
+        <img id="skyTexture" src="https://cdn.aframe.io/360-image-gallery-boilerplate/img/sechelt.jpg">
+      </a-assets>
+
+      <a-sky src="#skyTexture"></a-sky>
+
+      <a-light type="ambient" color="#ccc"></a-light>
+      <a-light type="directional" position="-1 2 1" intensity="0.6"></a-light>
+
+      <a-entity rubik-grid position="0 1.5 -4" rotation="30 45 0" animation="property: rotation; to: 30 405 0; loop: true; dur: 10000; easing: linear"></a-entity>
+      
+     <a-gltf-model src="name.glb" position="0 5 -5" rotation="180 0 0" scale="25 25 25"></a-gltf-model>
+      <a-entity camera="fov: 100" look-controls position="0 1.6 0">
+        <a-cursor color="yellow"></a-cursor>
+      </a-entity>
+       
+
+
+
+    </a-scene>
+  </body>
+</html>
